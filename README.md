@@ -44,6 +44,7 @@ Finding the file is half the job. Uncrate also keeps the NAS connected as an ord
 - **Show it in Finder.** Jump to the file's folder on the NAS with Return, with the file selected.
 - **Copy its path,** as a Mac path or as the Unraid path (`/mnt/user/…`) for a terminal or a Docker template.
 - **The NAS is just there.** With Auto Connect on, the share is connected whenever you are on your network, with no password and no "Connect to Server".
+- **Thunderbolt, if you have it.** With a Thunderbolt cable straight from the Mac to the server, Uncrate can connect over that link as well as over LAN or Wi-Fi, and switch between them from the connection menu. This needs the [Thunderbolt Net](https://github.com/ibigsnet/ThunderboltNet) plugin on Unraid.
 
 ## A closer look
 
@@ -80,6 +81,7 @@ People with an Unraid server holding a large media, music, photo or project libr
 - An Unraid NAS with NFS on (Settings > NFS) and NFS export on for a share
 - [Diskover](https://github.com/diskoverdata/diskover-community) and Elasticsearch on the NAS, indexed at least once. Without them, only the Mac is searched.
 - macOS 11 or later
+- Optional, for a direct Thunderbolt link: the [Thunderbolt Net](https://github.com/ibigsnet/ThunderboltNet) plugin on the server, and the server's Thunderbolt address in Uncrate's Settings
 
 ### Build it
 
@@ -160,7 +162,7 @@ Uncrate asks for your NAS's address the first time. "Find" looks for it on your 
 ## Connecting
 
 - The light is green on LAN or Wi-Fi, blue on Thunderbolt, grey when the NAS is not connected, and amber while Uncrate is working. Hold the pointer over it to read the connection.
-- Click the light at the foot of the rail for the connection menu: Connect or Disconnect, Health check, Speed test and Repair connection. Connect uses LAN or Wi-Fi. If you add a Thunderbolt address, the menu can switch to it.
+- Click the light at the foot of the rail for the connection menu: Connect or Disconnect, Health check, Speed test and Repair connection. Connect uses LAN or Wi-Fi. If you add a Thunderbolt address, the menu can switch to it. Unraid doesn't do networking over Thunderbolt by itself: the [Thunderbolt Net](https://github.com/ibigsnet/ThunderboltNet) plugin adds it, and gives the server the address to put in Settings.
 - Results from whichever place answers first show straight away, and the other place fills in after. The small menu fetches only its top matches, so "See all" gives the number that matched.
 - **The Index page**: the icon just above Settings on the rail opens a dashboard for the Diskover index. It shows when the NAS was last indexed and the crawl time, how many files and folders are indexed and their total size, what indexing needs (Elasticsearch answering, access to the NAS, the Diskover container running, the folder indexed) and recent indexing. "Index now" starts Diskover indexing and shows its progress, and "Stop indexing" stops it. A dot on the icon means indexing is running or the index needs attention.
   - **Indexing log**: while indexing started from Uncrate runs, the line under the progress bar is the latest thing Diskover said. "Show log" opens its last 300 lines and "Copy" copies them; the log stays until the next time. Indexing started elsewhere, such as from Diskover's own page, shows progress but no log.
