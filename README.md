@@ -1,5 +1,4 @@
 <p align="center"><img src="app/icons/icon.png" width="112" alt=""></p>
-
 <h1 align="center">Uncrate</h1>
 
 <p align="center"><b>Find any file on your Unraid NAS in the time it takes to type its name,<br>and open it as if it were on your Mac.</b></p>
