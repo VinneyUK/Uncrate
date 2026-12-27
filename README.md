@@ -181,6 +181,10 @@ Uncrate asks for your NAS's address the first time. "Find" looks for it on your 
 
 Settings are in `~/Library/Application Support/com.antvincent.uncrate/settings.json`. The Unraid look uses the Blinker font (licence in `ui/fonts`).
 
+## Credits
+
+Designed and directed by [Ant Vincent](https://github.com/VinneyUK). The code was written with [Claude](https://claude.ai), Anthropic's AI model, which is credited as a co-author on the commits.
+
 ## Licence
 
 [MIT](LICENSE). The Blinker font has its own licence, in `ui/fonts`.
