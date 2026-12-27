@@ -7,7 +7,7 @@
   --pick: light-dark(#dbe8fa,#23405f); --warn: light-dark(#9a3d00,#ffb27a); --good: light-dark(#14702f,#7fd89a); --nas: light-dark(#a8400c,#ffa76f); --mac: light-dark(#1758b8,#92bfff); --size: 14px;
   --tint-0: #88888814; --tint-1: #8882; --tint: #8883; --tint-2: #8885; --star: light-dark(#a87400,#f2c230); --glass: light-dark(#f4f5f78f,#1f20238f); --sheet: light-dark(#ffffff70,#0000003d);
   --led-off: #8d9096; --led-lan: light-dark(#1f9d42,#2fc45a); --led-tb: light-dark(#1f76e0,#4a9bff); --led-bad: light-dark(#d92d20,#ff453a); --led-busy: light-dark(#c47d00,#f0a020);
-  --k-folder: light-dark(#b06a00,#f0a93b); --k-audio: light-dark(#c2307a,#ff6fae); --k-video: light-dark(#6a45d8,#a98bff); --k-image: light-dark(#0b8577,#3fd0bd); --k-document: light-dark(#2a6fc9,#6fb0ff); --k-file: light-dark(#5d616a,#a6aab2);
+  --k-folder: light-dark(#b06a00,#f0a93b); --k-audio: light-dark(#c2307a,#ff6fae); --k-video: light-dark(#6a45d8,#a98bff); --k-image: light-dark(#0b8577,#3fd0bd); --k-document: light-dark(#2a6fc9,#6fb0ff); --k-archive: light-dark(#8a6a1f,#d9b25c); --k-file: light-dark(#5d616a,#a6aab2);
   --ok: light-dark(#17803d,#4fd487); --amber: light-dark(#a15c00,#f2b84b);
   --on-blue: #fff; --shade: light-dark(#0005,#0009); --select: light-dark(#0a62d040,#4a9bff59);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --fast: 120ms; --pop: 150ms;
@@ -217,6 +217,7 @@ select.on { background: var(--blue); color: var(--on-blue); }
 .row.k-video > .ic { color: var(--k-video); }
 .row.k-image > .ic { color: var(--k-image); }
 .row.k-document > .ic { color: var(--k-document); }
+.row.k-archive > .ic { color: var(--k-archive); }
 .row.k-file > .ic { color: var(--k-file); }
 
 /* the small menu scrolls, so it stays one size */

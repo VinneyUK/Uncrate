@@ -15,7 +15,7 @@ pub struct Query {
     pub text: String,
     /// both, nas or mac
     pub place: String,
-    /// any, folder, audio, video, image or document
+    /// any, folder, audio, video, image, document or archive
     pub kind: String,
     pub min_size: u64,
     /// all, both, differs, nas or mac

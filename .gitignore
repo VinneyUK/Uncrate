@@ -1,4 +1,5 @@
 target/
+dist/
 app/gen/
 .DS_Store
 # Left over from an earlier menu bar icon, and not used

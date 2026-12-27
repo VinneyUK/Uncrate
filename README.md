@@ -14,6 +14,7 @@
 
 <p align="center">
   <img src="https://hits.sh/github.com/VinneyUK/Uncrate.svg?label=visitors&color=f15a2c" alt="Visitors to this page">
+  <a href="https://github.com/VinneyUK/Uncrate/releases"><img src="https://img.shields.io/github/downloads/VinneyUK/Uncrate/total?label=downloads&color=f15a2c" alt="Downloads"></a>
   <a href="https://github.com/VinneyUK/Uncrate/stargazers"><img src="https://img.shields.io/github/stars/VinneyUK/Uncrate?label=stars&color=f15a2c" alt="Stars on GitHub"></a>
 </p>
 
@@ -88,14 +89,24 @@ People with an Unraid server holding a large media, music, photo or project libr
 - macOS 11 or later
 - Optional, for a direct Thunderbolt link: the [Thunderbolt Net](https://github.com/ibigsnet/ThunderboltNet) plugin on the server, and the server's Thunderbolt address in Uncrate's Settings
 
-### Build it
+### Download it
+
+Get the latest zip from the [Releases page](https://github.com/VinneyUK/Uncrate/releases), unzip it and move Uncrate to your Applications folder. The download is for Macs with Apple silicon. On an Intel Mac, build it instead.
+
+Uncrate isn't signed with an Apple developer account, so macOS stops it the first time you open it. Open System Settings, go to Privacy & Security, scroll down and choose Open Anyway. Or run this once in Terminal:
+
+    xattr -dr com.apple.quarantine /Applications/Uncrate.app
+
+### Or build it yourself
 
     brew install rust
     git clone https://github.com/VinneyUK/Uncrate.git
     cd Uncrate
     bash build.sh
 
-This installs `Uncrate.app` in the main Applications folder (`/Applications`) and opens it. Run it again after changing the code. There is no download to install yet: the app is built on your own Mac, which also means macOS does not ask you to approve an unknown developer. You need Apple's command line tools (`xcode-select --install`).
+This installs `Uncrate.app` in the main Applications folder (`/Applications`) and opens it. Run it again after changing the code. An app built on your own Mac isn't stopped by macOS the way a download is. You need Apple's command line tools (`xcode-select --install`).
+
+`bash release.sh` builds the same app as a zip and publishes it as a GitHub release (it needs GitHub's `gh` tool).
 
 ### Set up
 
@@ -130,7 +141,7 @@ Uncrate asks for your NAS's address the first time. "Find" looks for it on your 
 - Every word has to appear in the name or the folder. `*` and `?` work as wildcards.
 - `"midnight tram"` finds that exact phrase, `-remix` leaves a word out, and `.flac` shows only FLAC files.
 - Every file has its own row, wherever it is. Folders always come first, in name order. In the larger view, click a column heading to sort by it, and again to flip it. Uncrate remembers your last sort.
-- The rail down the left side filters by place (both, the NAS, this Mac) and by type. Click a lit type again to clear it. The small menu uses the same filters. Each type has its own icon colour in the list.
+- The rail down the left side filters by place (both, the NAS, this Mac) and by type: folders, audio, video, images, documents and archives (zip, 7z, rar, tar and the like). Click a lit type again to clear it. The small menu uses the same filters. Each type has its own icon colour in the list.
 - **Refine**, in the larger view (the button with three lines beside the search box): add rows that each test one thing. Name, name or folder, text content, file extension, content kind, file size, modified, created, last opened and tags, with "contains", "is", "is not", "begins with", "ends with", "contains prefixes", "contains words" and "contains all" for names. Below the rows: where to look and which folders to exclude, Finder tag colours, and a limit such as the 1,000 most recently opened. Rows work with or without anything typed in the search box.
   - Diskover keeps no tags, file contents or creation dates, so a search that asks for one of those leaves the NAS out and the footer says so. "Last opened" on the NAS is the access time Diskover recorded.
 - An icon at the start of each row in the larger view says where the file is: a server for the NAS, a laptop for this Mac. Click the small heading above the icons to sort by place.

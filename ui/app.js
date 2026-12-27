@@ -34,6 +34,7 @@ const PATHS = {
   video: "M3 5h14v10H3ZM8.5 7.8v4.4l3.6-2.2Z",
   image: "M3 4h14v12H3ZM3 13l4-4 4 4 2-2 4 4M13 7.5h.01",
   document: "M5 2.5h6.5L15 6v11.5H5ZM11.5 2.5V6H15M7.5 10h5M7.5 13h5",
+  archive: "M2.5 4h15v3.5h-15ZM3.5 7.5v8.5h13V7.5M8 11h4",
   file: "M5 2.5h6.5L15 6v11.5H5ZM11.5 2.5V6H15",
   nas: "M3 3.5h14v5.5H3ZM3 11h14v5.5H3ZM6 6.2h.01M6 13.7h.01M10 6.2h4M10 13.7h4",
   mac: "M4 4.5h12V13H4ZM2 15.5h16",
@@ -930,7 +931,7 @@ const HOWS = {
   tag: [["is", "is"], ["contains", "contains"]],
 };
 const UNITS = { size: [["1000", "KB"], ["1000000", "MB"], ["1000000000", "GB"]], date: [["86400", "days"], ["604800", "weeks"], ["2592000", "months"], ["31536000", "years"]] };
-const KINDS = [["any", "Any"], ["folder", "Folder"], ["audio", "Audio"], ["video", "Video"], ["image", "Image"], ["document", "Document"]];
+const KINDS = [["any", "Any"], ["folder", "Folder"], ["audio", "Audio"], ["video", "Video"], ["image", "Image"], ["document", "Document"], ["archive", "Archive"]];
 const blank = () => ({ field: "name", how: "contains", v: "", u: "" });
 const refine = { rules: [blank()], tags: [], top: 0, least: false, order: "modified", open: false };
 try {

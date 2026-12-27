@@ -9,8 +9,8 @@
   <key>LSUIElement</key><true/>
   <key>CFBundleIconFile</key><string>icon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.14.1</string>
-  <key>CFBundleVersion</key><string>42</string>
+  <key>CFBundleShortVersionString</key><string>1.15.0</string>
+  <key>CFBundleVersion</key><string>43</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSLocalNetworkUsageDescription</key><string>Uncrate searches the Diskover index on your NAS and connects to it.</string>

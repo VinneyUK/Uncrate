@@ -211,6 +211,7 @@ pub fn extensions(kind: &str) -> &'static [&'static str] {
         "video" => &["mkv", "mp4", "avi", "mov", "m4v", "wmv", "ts", "m2ts", "mpg", "mpeg", "webm", "flv"],
         "image" => &["jpg", "jpeg", "png", "gif", "heic", "webp", "tif", "tiff", "bmp", "svg", "psd", "raw", "cr2", "nef", "arw", "dng"],
         "document" => &["pdf", "doc", "docx", "xls", "xlsx", "xlsm", "csv", "ppt", "pptx", "txt", "md", "rtf", "pages", "numbers", "key", "epub"],
+        "archive" => &["zip", "7z", "rar", "tar", "gz", "tgz", "bz2", "tbz", "tbz2", "xz", "txz", "zst", "lz", "lzma", "z", "cab", "sit", "sitx"],
         _ => &[],
     }
 }
@@ -220,7 +221,7 @@ pub fn kind_of(name: &str, is_dir: bool) -> &'static str {
         return "folder";
     }
     let ext = extension(name);
-    ["audio", "video", "image", "document"]
+    ["audio", "video", "image", "document", "archive"]
         .into_iter()
         .find(|k| extensions(k).contains(&ext.as_str()))
         .unwrap_or("file")
@@ -294,5 +295,8 @@ mod tests {
         assert_eq!(kind_of("a.FLAC", false), "audio");
         assert_eq!(kind_of("a.flac", true), "folder");
         assert_eq!(kind_of(".flac", false), "file");
+        assert_eq!(kind_of("Backup.7Z", false), "archive");
+        assert_eq!(kind_of("site.tar.gz", false), "archive");
+        assert_eq!(kind_of("zip", false), "file");
     }
 }
