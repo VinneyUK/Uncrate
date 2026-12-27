@@ -91,7 +91,7 @@ People with an Unraid server holding a large media, music, photo or project libr
 
 ### Download it
 
-Get the latest zip from the [Releases page](https://github.com/VinneyUK/Uncrate/releases), unzip it and move Uncrate to your Applications folder. The download is for Macs with Apple silicon. On an Intel Mac, build it instead.
+Get the latest zip from the [Releases page](https://github.com/VinneyUK/Uncrate/releases), unzip it and move Uncrate to your Applications folder. The one download runs on both Apple silicon and Intel Macs.
 
 Uncrate isn't signed with an Apple developer account, so macOS stops it the first time you open it. Open System Settings, go to Privacy & Security, scroll down and choose Open Anyway. Or run this once in Terminal:
 
@@ -106,7 +106,7 @@ Uncrate isn't signed with an Apple developer account, so macOS stops it the firs
 
 This installs `Uncrate.app` in the main Applications folder (`/Applications`) and opens it. Run it again after changing the code. An app built on your own Mac isn't stopped by macOS the way a download is. You need Apple's command line tools (`xcode-select --install`).
 
-`bash release.sh` builds the same app as a zip and publishes it as a GitHub release (it needs GitHub's `gh` tool).
+`bash release.sh` builds the same app as a zip and publishes it as a GitHub release (it needs GitHub's `gh` tool, and `rustup` to build for both kinds of Mac).
 
 ### Set up
 
