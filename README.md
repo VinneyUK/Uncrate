@@ -1,35 +1,87 @@
-# Uncrate
+<p align="center"><img src="app/icons/icon.png" width="112" alt=""></p>
 
-A Mac menu bar app for Unraid. It finds files on your NAS and on this Mac in one sorted list, and connects the NAS over NFS.
+<h1 align="center">Uncrate</h1>
+
+<p align="center"><b>Find any file on your Unraid NAS in the time it takes to type its name,<br>and open it as if it were on your Mac.</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-11%2B-black?logo=apple" alt="macOS 11 or later">
+  <img src="https://img.shields.io/badge/for-Unraid-f15a2c" alt="For Unraid">
+  <img src="https://img.shields.io/badge/status-beta-orange" alt="Status: beta">
+  <img src="https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri-b7410e" alt="Built with Rust and Tauri">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="Licence: MIT"></a>
+</p>
+
+<p align="center">
+  <a href="#why-uncrate">Why</a> ·
+  <a href="#open-it-like-its-on-your-mac">Opening files</a> ·
+  <a href="#a-closer-look">Screenshots</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#using-uncrate">Using it</a>
+</p>
 
 ![Uncrate's larger view, with search results from the NAS and the Mac in one list](docs/search.png)
 
-**This is a beta.** It is built and used on one Mac and one Unraid server so far. Expect rough edges, and please [open an issue](../../issues) when you find one.
+## Why Uncrate
 
-- **One search, two places.** Files on the NAS come from your Diskover index, so they are found in an instant and even when the NAS is not connected. Files on the Mac come from Spotlight.
-- **Lives in the menu bar.** A small menu for a quick find, and a larger window with columns, sorting, Quick Look and folder browsing.
-- **Connects the NAS for you** over NFS, without a password, and can do it by itself when the NAS is on your network.
-- **Refine** a search by name, size, dates, kind and tags, and choose folders to search in or leave out.
-- **Index page** to see how fresh the Diskover index is, and to start or stop indexing from the Mac.
+**Searching a big NAS from a Mac is slow.** Finder has to walk the share over the network, folder by folder. On a server with millions of files that can take minutes, and Spotlight doesn't index most network shares, so it often finds nothing at all. You end up clicking through folders from memory.
 
-| | |
+**Uncrate searches an index, not the disks.** If you run [Diskover](https://github.com/diskoverdata/diskover-community) on your Unraid server, it already keeps a catalogue of every file and folder. Uncrate asks that catalogue, so results come back as you type, however large the NAS is.
+
+- **Results as you type.** Nothing on the share is walked when you search.
+- **Works when the NAS isn't connected.** Find the file first, then connect with one click to open it.
+- **One list for both places.** NAS files and Mac files together, so you can see what is only on one, or on both.
+- **No new server software.** It uses the Diskover index and the NFS share you already have.
+
+## Open it like it's on your Mac
+
+Finding the file is half the job. Uncrate also keeps the NAS connected as an ordinary folder on your Mac, so a result opens the same way a local file would. No browser, no Unraid web page, no hunting for the share in Finder first.
+
+- **Open from anywhere.** Press ⌥⇧Space in any app, type a few letters, and open the file. You never leave what you were doing.
+- **Opens in your own apps.** A film opens in your player, a project in your editor, a spreadsheet in your spreadsheet app, straight from the NAS.
+- **Look before you open.** Press Space for Quick Look on a NAS file, as in Finder.
+- **Drag it where you need it.** Drag a result into an email, a chat, an editor or a Finder window.
+- **Show it in Finder.** Jump to the file's folder on the NAS with Return, with the file selected.
+- **Copy its path,** as a Mac path or as the Unraid path (`/mnt/user/…`) for a terminal or a Docker template.
+- **The NAS is just there.** With Auto Connect on, the share is connected whenever you are on your network, with no password and no "Connect to Server".
+
+## A closer look
+
+| The small menu, for a quick find | Refine: narrow by size, date, kind, and folders to search in or leave out |
 |---|---|
-| ![The small menu](docs/menu.png) | ![Refine, with folders to search in and leave out](docs/refine.png) |
+| ![The small menu](docs/menu.png) | ![Refine](docs/refine.png) |
+
+| The Index page: how fresh the index is, and Index now | Settings: everything in view |
+|---|---|
 | ![The Index page](docs/index.png) | ![Settings](docs/settings.png) |
 
-It comes in light, dark and an Unraid-coloured look:
+Light, dark and an Unraid-coloured look:
 
 ![The light look](docs/search-light.png)
 
 The screenshots use sample files.
 
-## What you need
+## Who it's for
+
+People with an Unraid server holding a large media, music, photo or project library, who use a Mac and are tired of waiting for Finder.
+
+## What it isn't
+
+- **It needs Diskover.** Without it, only the Mac is searched.
+- **Results are as fresh as the index.** The Index page shows when the NAS was last indexed, and can start indexing from the Mac.
+- **It finds by name, folder, size, date and kind.** It doesn't search inside files on the NAS.
+- **Opening needs the NAS connected.** Searching doesn't. Opening, Quick Look and dragging a NAS file do.
+- **It's a beta,** built and used on one Mac and one Unraid server so far. Expect rough edges, and please [open an issue](../../issues) when you find one.
+
+## Install
+
+### What you need
 
 - An Unraid NAS with NFS on (Settings > NFS) and NFS export on for a share
 - [Diskover](https://github.com/diskoverdata/diskover-community) and Elasticsearch on the NAS, indexed at least once. Without them, only the Mac is searched.
 - macOS 11 or later
 
-## Build and install
+### Build it
 
     brew install rust
     git clone https://github.com/VinneyUK/Uncrate.git
@@ -38,7 +90,7 @@ The screenshots use sample files.
 
 This installs `Uncrate.app` in the main Applications folder (`/Applications`) and opens it. Run it again after changing the code. There is no download to install yet: the app is built on your own Mac, which also means macOS does not ask you to approve an unknown developer. You need Apple's command line tools (`xcode-select --install`).
 
-## Set up
+### Set up
 
 Uncrate asks for your NAS's address the first time. "Find" looks for it on your network. It then works out the rest:
 
@@ -50,7 +102,7 @@ Uncrate asks for your NAS's address the first time. "Find" looks for it on your 
 | Diskover index | Port 9200 on the NAS |
 | The shared folder's path in Diskover | `/data` and the share, which fits a Diskover container that sees `/mnt/user` as `/data` |
 
-## Use
+## Using Uncrate
 
 | Key | What it does |
 |---|---|
