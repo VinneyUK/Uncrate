@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uncrate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="win" class="small">
+  <section id="find">
+    <nav class="rail" aria-label="Filters" data-tauri-drag-region>
+      <svg class="ic mark" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8.5v6a3 3 0 0 0 3 3h7a3 3 0 0 0 3-3v-6"/><path class="fill" d="M10 2.5l4.3 4.3L10 11.1 5.7 6.8Z"/></svg>
+      <div class="set" role="group" aria-label="Where to search">
+        <button class="sq" data-place="both" data-icon="both" title="Search both" aria-label="Search both"></button>
+        <button class="sq" data-place="nas" data-icon="nas" data-tip="Only {nas}"></button>
+        <button class="sq" data-place="mac" data-icon="mac" title="Only this Mac" aria-label="Only this Mac"></button>
+      </div>
+      <hr>
+      <div class="set" role="group" aria-label="Type">
+        <button class="sq" data-kind="folder" data-icon="folder" title="Folders" aria-label="Folders"></button>
+        <button class="sq" data-kind="audio" data-icon="audio" title="Audio" aria-label="Audio"></button>
+        <button class="sq" data-kind="video" data-icon="video" title="Video" aria-label="Video"></button>
+        <button class="sq" data-kind="image" data-icon="image" title="Images" aria-label="Images"></button>
+        <button class="sq" data-kind="document" data-icon="document" title="Documents" aria-label="Documents"></button>
+      </div>
+      <hr>
+      <button id="favs" class="sq" data-icon="star" aria-pressed="false" title="Favourites" aria-label="Favourites"></button>
+      <i class="gap" data-tauri-drag-region></i>
+      <button id="index-btn" class="sq" data-icon="index" aria-pressed="false" title="Index" aria-label="Index"></button>
+      <button id="gear" class="sq" data-icon="gear" title="Settings (⌘,)" aria-label="Settings"></button>
+      <button id="power" aria-haspopup="menu" aria-label="Connection"><i id="led"></i></button>
+    </nav>
+    <div class="pane">
+    <div class="top" data-tauri-drag-region>
+      <button id="nav-back" class="sq" data-icon="left" title="Back (⌘[)" aria-label="Back" disabled></button>
+      <button id="nav-fwd" class="sq" data-icon="right" title="Forward (⌘])" aria-label="Forward" disabled></button>
+      <label class="field"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 13.5l4 4M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z"/></svg>
+        <input id="q" type="text" placeholder="Search your NAS and this Mac" aria-label="Search your NAS and this Mac" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span id="busy" hidden></span><button type="button" id="q-clear" data-icon="x" title="Clear the search" aria-label="Clear the search" hidden></button></label>
+      <button id="refine-btn" class="sq" data-icon="filter" aria-expanded="false" title="Refine the search" aria-label="Refine the search"></button>
+      <button id="extra" class="sq" aria-expanded="false" title="More filters and view options" aria-label="More filters and view options"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h.01M10 10h.01M15.5 10h.01" stroke-width="3"/></svg></button>
+      <button id="grow" class="sq"></button>
+    </div>
+    <div id="tools" hidden>
+      <select id="show" aria-label="Show"><option value="all">Everything</option><option value="both">In both places</option><option value="differs">Sizes differ</option><option value="nas" data-t="Only on {nas}">Only on NAS</option><option value="mac">Only on this Mac</option></select>
+      <select id="min" aria-label="Size"><option value="0">Any size</option><option value="10000000">Over 10 MB</option><option value="100000000">Over 100 MB</option><option value="1000000000">Over 1 GB</option><option value="10000000000">Over 10 GB</option></select>
+      <label class="chk"><input id="loose" type="checkbox">Match different formats</label>
+      <button id="clear" class="mi">Clear filters</button>
+      <hr>
+      <label class="chk"><input id="heads" type="checkbox">Section headings</label>
+    </div>
+    <div id="refine" hidden>
+      <div class="rh"><h2>Refine</h2><button id="refine-clear" class="mi" hidden>Clear all</button></div>
+      <div id="rules"></div>
+      <h2>Locations</h2>
+      <div id="locs"></div>
+      <h2>Tags</h2>
+      <div id="tagdots" role="group" aria-label="Tags on this Mac"></div>
+      <h2>Limit</h2>
+      <div class="rr"><select id="top" aria-label="How many"><option value="0">No limit</option><option value="100">100</option><option value="1000">1,000</option><option value="10000">10,000</option><option value="100000">100,000</option></select><select id="least" aria-label="Most or least"><option value="">most</option><option value="1">least</option></select><select id="order" aria-label="Recently what"><option value="modified">recently modified</option><option value="created">recently created</option><option value="opened">recently opened</option></select><span id="limit-note">Everything that matches is shown. Pick a number to keep only the most or least recent.</span></div>
+    </div>
+    <div id="scan" hidden><span id="scan-say" role="status"></span><progress id="scan-bar" max="100" aria-label="Indexing progress"></progress></div>
+    <div class="cols" id="cols" role="group" aria-label="Sort by. Right-click to choose columns."></div>
+    <div class="tags" id="within" hidden></div>
+    <p id="warn" hidden></p>
+    <div id="list" role="listbox" aria-label="Results" aria-multiselectable="true" tabindex="-1"></div>
+    <div id="report" hidden></div>
+    <div class="menu">
+      <p id="more" role="status"></p>
+    </div>
+    <div class="foot"><nav id="trail" aria-label="Path" hidden></nav><span id="say" role="status"></span><span id="age"></span></div>
+    <div id="index" class="page" role="region" aria-label="Index" hidden></div>
+    <form id="settings" class="page" hidden>
+      <div class="sbody">
+        <h2 id="s-title">Settings</h2>
+        <p class="lead" id="s-lead">Where your NAS is, how Uncrate connects to it, and how the app behaves.</p>
+        <p class="lead" id="s-hello" hidden>Tell Uncrate where your Unraid NAS is. It works out the rest, and you can change anything later.</p>
+        <div class="sgrid">
+          <section class="card"><div class="shead"><i data-icon="nas"></i><div><b>NAS</b><small>The server Uncrate searches and connects to</small></div></div>
+            <div class="srow"><div><b>Address</b><small>Name or IP address</small></div><div class="sval"><input id="s-lan" aria-label="NAS address" spellcheck="false" placeholder="tower.local or an IP address"><button type="button" class="mini" id="find-nas">Find</button></div></div>
+            <div class="chips" id="nas-list" hidden></div>
+            <div class="srow"><div><b>Shared folder</b><small>As the NAS exports it</small></div><div class="sval"><input id="s-export" aria-label="Shared folder on the NAS" spellcheck="false" placeholder="/mnt/user/media"><button type="button" class="mini" id="find-share">Find</button></div></div>
+            <div class="chips" id="share-list" hidden></div>
+            <div class="srow"><div><b>Name to show</b><small>Used across the app</small></div><div class="sval"><input id="s-name" aria-label="Name to show" spellcheck="false"></div></div>
+          </section>
+          <section class="card"><div class="shead"><i data-icon="plug"></i><div><b>Connection</b><small>How this Mac reaches the shared folder</small></div></div>
+            <div class="srow"><div><b>Auto Connect NAS</b><small>When the NAS is on your network</small></div><div class="sval"><input id="s-auto" class="sw" type="checkbox" role="switch" aria-label="Auto Connect NAS"></div></div>
+            <div class="srow"><div><b>Folder on this Mac</b><small>Where the share appears</small></div><div class="sval"><input id="s-mount" aria-label="Folder on this Mac" spellcheck="false"></div></div>
+            <div class="srow"><div><b>Thunderbolt address</b><small>Only for a direct cable</small></div><div class="sval"><input id="s-tb" aria-label="Thunderbolt address" spellcheck="false" placeholder="None"></div></div>
+          </section>
+          <section class="card"><div class="shead"><i data-icon="index"></i><div><b>Diskover</b><small>The index Uncrate searches, and how it starts indexing</small></div></div>
+            <div class="srow"><div><b>Index address</b><small>Elasticsearch on the NAS</small></div><div class="sval"><input id="s-es" aria-label="Diskover index address" spellcheck="false"></div></div>
+            <div class="srow"><div><b>Folder indexed</b><small>The share's path inside Diskover</small></div><div class="sval"><input id="s-root" aria-label="The shared folder's path in Diskover" spellcheck="false"></div></div>
+            <div class="srow"><div><b>SSH user</b><small>For Index now and Stop</small></div><div class="sval"><input id="s-ssh" aria-label="SSH user on the NAS" spellcheck="false"></div></div>
+          </section>
+          <section class="card"><div class="shead"><i data-icon="app"></i><div><b>App</b><small>How Uncrate looks and opens</small></div></div>
+            <div class="srow"><div><b>Look</b></div><div class="sval"><input id="s-look" type="hidden"><div class="seg" id="looks" role="group" aria-label="Look"><button type="button" data-look="auto">Auto</button><button type="button" data-look="light">Light</button><button type="button" data-look="dark">Dark</button><button type="button" data-look="unraid">Unraid</button></div></div></div>
+            <div class="srow"><div><b>Shortcut</b><small>Click, then press the keys</small></div><div class="sval"><input id="s-shortcut" aria-label="Shortcut" readonly></div></div>
+            <div class="srow"><div><b>Open at login</b><small>Waits in the menu bar</small></div><div class="sval"><input id="s-login" class="sw" type="checkbox" role="switch" aria-label="Open at login"></div></div>
+          </section>
+        </div>
+      </div>
+      <div class="sbar"><span id="s-state" role="status"></span><span id="s-error" role="alert"></span><button type="button" id="cancel" class="mini">Discard</button><button type="submit" class="mini primary">Save</button></div>
+    </form>
+    </div>
+    <div id="look" role="dialog" aria-label="Quick Look" hidden></div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

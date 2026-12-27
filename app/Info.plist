@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Uncrate</string>
+  <key>CFBundleDisplayName</key><string>Uncrate</string>
+  <key>CFBundleIdentifier</key><string>com.antvincent.uncrate</string>
+  <key>CFBundleExecutable</key><string>uncrate</string>
+  <key>LSUIElement</key><true/>
+  <key>CFBundleIconFile</key><string>icon</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.14.1</string>
+  <key>CFBundleVersion</key><string>42</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSLocalNetworkUsageDescription</key><string>Uncrate searches the Diskover index on your NAS and connects to it.</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>Uncrate shows, previews and opens files on your NAS.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>Uncrate shows and compares files on your other drives.</string>
+  <key>NSDesktopFolderUsageDescription</key><string>Uncrate shows and compares files on your Desktop.</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>Uncrate shows and compares files in Documents.</string>
+  <key>NSDownloadsFolderUsageDescription</key><string>Uncrate shows and compares files in Downloads.</string>
+  <key>NSBonjourServices</key><array><string>_smb._tcp</string></array>
+</dict>
+</plist>
