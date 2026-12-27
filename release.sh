@@ -23,10 +23,14 @@ done
 "$RUSTUP" toolchain install stable --profile minimal --no-self-update >/dev/null
 "$RUSTUP" target add --toolchain stable aarch64-apple-darwin x86_64-apple-darwin >/dev/null
 
+# rustup's own compiler has to come first, or cargo picks up Homebrew's, which can't build for Intel
+RUSTC="$("$RUSTUP" which --toolchain stable rustc)"
+export RUSTC PATH="$(dirname "$RUSTC"):$PATH"
+
 export MACOSX_DEPLOYMENT_TARGET=11.0
 OUT="${CARGO_TARGET_DIR:-target}"
 for CHIP in aarch64-apple-darwin x86_64-apple-darwin; do
-  "$RUSTUP" run stable cargo build --release --locked --features custom-protocol --target "$CHIP"
+  cargo build --release --locked --features custom-protocol --target "$CHIP"
 done
 
 rm -rf dist
