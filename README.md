@@ -13,6 +13,11 @@
 </p>
 
 <p align="center">
+  <img src="https://hits.sh/github.com/VinneyUK/Uncrate.svg?label=visitors&color=f15a2c" alt="Visitors to this page">
+  <a href="https://github.com/VinneyUK/Uncrate/stargazers"><img src="https://img.shields.io/github/stars/VinneyUK/Uncrate?label=stars&color=f15a2c" alt="Stars on GitHub"></a>
+</p>
+
+<p align="center">
   <a href="#why-uncrate">Why</a> ·
   <a href="#open-it-like-its-on-your-mac">Opening files</a> ·
   <a href="#a-closer-look">Screenshots</a> ·
